@@ -99,7 +99,7 @@ jobs:
           echo "SHORT_TAG=${SHORT_TAG}" >> "$GITHUB_ENV"
 
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: ${{ env.ECR_REPO }}:${{ env.SHORT_TAG }}
           format: sarif
@@ -114,7 +114,7 @@ jobs:
           sarif_file: trivy-${{ matrix.service }}.sarif
 
       - name: Generate image SBOM
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: ${{ env.ECR_REPO }}:${{ env.SHORT_TAG }}
           format: cyclonedx
