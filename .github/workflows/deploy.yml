@@ -47,19 +47,14 @@ jobs:
 
           if [ ${#CHANGED_SERVICES[@]} -eq 0 ]; then
             echo "has-changes=false" >> "$GITHUB_OUTPUT"
-            echo "matrix={"service":[]}" >> "$GITHUB_OUTPUT"
+            echo 'matrix={"service":[]}' >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          MATRIX_JSON="["
-          for i in "${!CHANGED_SERVICES[@]}"; do
-            [ "$i" -gt 0 ] && MATRIX_JSON+=","
-            MATRIX_JSON+=""${CHANGED_SERVICES[$i]}""
-          done
-          MATRIX_JSON+="]"
-
+          # Build valid JSON with jq rather than shell-escaped quote concatenation.
+          MATRIX_JSON="$(printf '%s\n' "${CHANGED_SERVICES[@]}" | jq -R -s -c 'split("\n") | map(select(length > 0)) | {service: .}')"
           echo "changed-services=${CHANGED_SERVICES[*]}" >> "$GITHUB_OUTPUT"
-          echo "matrix={"service":$MATRIX_JSON}" >> "$GITHUB_OUTPUT"
+          echo "matrix=$MATRIX_JSON" >> "$GITHUB_OUTPUT"
           echo "has-changes=true" >> "$GITHUB_OUTPUT"
 
   deploy:

@@ -4,23 +4,53 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      compatible-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "gomod"
     directory: "/src/catalog"
     schedule:
       interval: "weekly"
+    groups:
+      compatible-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "maven"
     directory: "/src/cart"
     schedule:
       interval: "weekly"
+    groups:
+      compatible-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "maven"
     directory: "/src/orders"
     schedule:
       interval: "weekly"
+    groups:
+      compatible-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "maven"
     directory: "/src/ui"
     schedule:
       interval: "weekly"
+    groups:
+      compatible-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "npm"
     directory: "/src/checkout"
     schedule:
       interval: "weekly"
+    groups:
+      compatible-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
