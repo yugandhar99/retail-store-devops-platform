@@ -1259,6 +1259,13 @@
   dependencies:
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
+"@opentelemetry/core@3.1.2", "@opentelemetry/core@^3.0.0":
+  version "3.1.2"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/core/-/core-3.1.2.tgz#1fda9527dade060c04fd1dfdeb2f4fd8cb690570"
+  integrity sha512-Vbur9GXZq8dev/3urTac9519yJjQohCOyWBl1F2wF8oLvBmHo13QYL5VmBJUaU2GVyoGzYwv/tupCv/34s79OQ==
+  dependencies:
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+
 "@opentelemetry/exporter-logs-otlp-grpc@0.202.0":
   version "0.202.0"
   resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-logs-otlp-grpc/-/exporter-logs-otlp-grpc-0.202.0.tgz#f179be218f7acf8ae004c343c718af9958ef9a6a"
@@ -1832,6 +1839,15 @@
     "@opentelemetry/resources" "^2.0.0"
     "@opentelemetry/semantic-conventions" "^1.27.0"
 
+"@opentelemetry/resource-detector-aws@^3.2.1":
+  version "3.2.1"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/resource-detector-aws/-/resource-detector-aws-3.2.1.tgz#066fcb9e91fc51fcb650c27340e4e59a66946c2c"
+  integrity sha512-Cg7nNbIWXzMUq6ueo+QVAiAHczH/DS7wVXhkEiOLqi+lXxP/ra3bylazp5zzjjN902B9pMkQA9dorUYV4WXrTA==
+  dependencies:
+    "@opentelemetry/core" "^3.0.0"
+    "@opentelemetry/resources" "^3.0.0"
+    "@opentelemetry/semantic-conventions" "^1.27.0"
+
 "@opentelemetry/resource-detector-azure@^0.9.0":
   version "0.9.0"
   resolved "https://registry.yarnpkg.com/@opentelemetry/resource-detector-azure/-/resource-detector-azure-0.9.0.tgz#cae786f7093f4af296e166a528a995f011cd36fc"
@@ -1866,6 +1882,14 @@
   integrity sha512-dZOB3R6zvBwDKnHDTB4X1xtMArB/d324VsbiPkX/Yu0Q8T2xceRthoIVFhJdvgVM2QhGVUyX9tzwiNxGtoBJUw==
   dependencies:
     "@opentelemetry/core" "2.0.1"
+    "@opentelemetry/semantic-conventions" "^1.29.0"
+
+"@opentelemetry/resources@^3.0.0":
+  version "3.1.2"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/resources/-/resources-3.1.2.tgz#95a6a6252f857187801d99d5ff22f87a43cf9163"
+  integrity sha512-/ac9vd4ociBgZmFSJp/p6E5FR3FAf2/q0wHpybVZnw7o6Xm4HVNh83HUxvq8LzDftqREtMO8bkyl3bou6Hayiw==
+  dependencies:
+    "@opentelemetry/core" "3.1.2"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
 "@opentelemetry/sdk-logs@0.202.0":
@@ -1931,12 +1955,7 @@
     "@opentelemetry/core" "2.0.1"
     "@opentelemetry/sdk-trace-base" "2.0.1"
 
-"@opentelemetry/semantic-conventions@^1.27.0":
-  version "1.28.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/semantic-conventions/-/semantic-conventions-1.28.0.tgz#337fb2bca0453d0726696e745f50064411f646d6"
-  integrity sha512-lp4qAiMTD4sNWW4DbKLBkfiMZ4jbAboJIGOQr5DvciMRI494OapieI9qiODpOt0XBr1LjIDy1xAGAnVs5supTA==
-
-"@opentelemetry/semantic-conventions@^1.29.0", "@opentelemetry/semantic-conventions@^1.30.0", "@opentelemetry/semantic-conventions@^1.31.0", "@opentelemetry/semantic-conventions@^1.33.1":
+"@opentelemetry/semantic-conventions@^1.27.0", "@opentelemetry/semantic-conventions@^1.29.0", "@opentelemetry/semantic-conventions@^1.30.0", "@opentelemetry/semantic-conventions@^1.31.0", "@opentelemetry/semantic-conventions@^1.33.1":
   version "1.34.0"
   resolved "https://registry.yarnpkg.com/@opentelemetry/semantic-conventions/-/semantic-conventions-1.34.0.tgz#8b6a46681b38a4d5947214033ac48128328c1738"
   integrity sha512-aKcOkyrorBGlajjRdVoJWHTxfxO1vCNHLJVlSDaRHDIdjU+pX8IYQPvPDkYiujKLbRnWU+1TBwEt0QRgSm4SGA==
