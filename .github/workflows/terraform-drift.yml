@@ -9,6 +9,9 @@ permissions:
 
 jobs:
   drift-detection:
+    # Opt in after configuring an AWS OIDC role and repository variable.
+    # Skipped monitoring is NOT evidence that Terraform drift was evaluated.
+    if: ${{ vars.DRIFT_DETECTION_ENABLED == 'true' }}
     name: Terraform Plan Drift Check
     runs-on: ubuntu-latest
     steps:
