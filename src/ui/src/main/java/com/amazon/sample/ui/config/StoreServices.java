@@ -70,7 +70,7 @@ public class StoreServices {
   public Call.Factory tracedClientFactory(OpenTelemetry openTelemetry) {
     return OkHttpTelemetry.builder(openTelemetry)
       .build()
-      .instrument(new OkHttpClient.Builder().build());
+      .createCallFactory(new OkHttpClient.Builder().build());
   }
 
   @Bean
