@@ -35,7 +35,7 @@ jobs:
           done
 
       - name: Trivy filesystem scan
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -85,3 +85,32 @@ jobs:
         run: |
           yarn install --frozen-lockfile
           yarn build
+
+  java-service-tests:
+    name: Java build and tests (${{ matrix.service }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [cart, orders, ui]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Java 21 and Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: src/${{ matrix.service }}/pom.xml
+      - name: Build and run unit tests
+        env:
+          SERVICE: ${{ matrix.service }}
+          AWS_ACCESS_KEY_ID: test
+          AWS_SECRET_ACCESS_KEY: test
+          AWS_DEFAULT_REGION: us-east-1
+          AWS_REGION: us-east-1
+          AWS_EC2_METADATA_DISABLED: 'true'
+        run: mvn --batch-mode --no-transfer-progress -f "src/${SERVICE}/pom.xml" test
