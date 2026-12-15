@@ -13,7 +13,7 @@ jobs:
     name: Terraform, Helm, and YAML Validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
@@ -58,7 +58,7 @@ jobs:
       matrix:
         service: [catalog, checkout]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Go
         if: matrix.service == 'catalog'
@@ -95,7 +95,7 @@ jobs:
       matrix:
         service: [cart, orders, ui]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Set up Java 21 and Maven cache
